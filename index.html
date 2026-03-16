@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exhibit</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #0a0a0a;
+      width: 100%;
+      height: 100%;
+    }
+    body {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+
+    .frame {
+      position: relative;
+      display: inline-block;
+      padding: 18px;
+      background:
+        linear-gradient(145deg, #5f4608 0%, #d4af37 22%, #f8e7a1 35%, #b88a1d 55%, #f1d67a 72%, #7a5a0f 100%);
+      border: 3px solid #e8c55a;
+      box-shadow:
+        0 0 0 2px #6b4e0d inset,
+        0 0 0 6px rgba(245, 214, 120, 0.45) inset,
+        0 18px 40px rgba(0,0,0,0.55);
+    }
+
+    .frame::before,
+    .frame::after {
+      content: "";
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      pointer-events: none;
+      opacity: 0.95;
+      background-size: contain;
+      background-repeat: no-repeat;
+      filter: drop-shadow(0 0 2px rgba(0,0,0,.5));
+    }
+
+    .frame::before {
+      top: -30px;
+      left: -30px;
+      background-image: radial-gradient(circle at 50% 50%, #f6dd8c 0 20%, transparent 21%),
+                        conic-gradient(from 0deg, #f6dd8c 0 15%, transparent 15% 30%, #f6dd8c 30% 45%, transparent 45% 60%, #f6dd8c 60% 75%, transparent 75% 90%, #f6dd8c 90% 100%);
+      border-radius: 50%;
+      transform: rotate(-15deg);
+    }
+
+    .frame::after {
+      right: -30px;
+      bottom: -30px;
+      background-image: radial-gradient(circle at 50% 50%, #f6dd8c 0 20%, transparent 21%),
+                        conic-gradient(from 0deg, #f6dd8c 0 15%, transparent 15% 30%, #f6dd8c 30% 45%, transparent 45% 60%, #f6dd8c 60% 75%, transparent 75% 90%, #f6dd8c 90% 100%);
+      border-radius: 50%;
+      transform: rotate(15deg);
+    }
+
+    img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: none;
+      border: 2px solid #f3dd93;
+      box-shadow: 0 0 0 2px #5a3f08;
+      image-rendering: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <img src="screen.png" alt="" />
+  </div>
+</body>
+</html>
